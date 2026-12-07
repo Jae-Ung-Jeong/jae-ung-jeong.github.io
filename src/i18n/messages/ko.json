@@ -97,6 +97,15 @@
         "type": "AI 실무 인재 양성 프로그램 · 판교캠퍼스",
         "period": "2026.07 - 2026.12",
         "positions": {
+          "final": {
+            "team": "최종 프로젝트 · LouBid (IT11 요구사항 분석 자동화)",
+            "period": "2026.10 - 2026.12",
+            "teamSize": "6명",
+            "projects": [
+              "AI·백엔드 파트: PDF 파싱 → 분해·분류 → 기능점수 산정 → 리스크 파이프라인 구현",
+              "API·DB 명세 작성, 최종 데이터 38건 점검, 임원 보고용 화면 개편"
+            ]
+          },
           "curriculum": {
             "team": "AI 서비스 개발 과정",
             "period": "2026.07 - 2026.12 (수료 예정)",
@@ -217,6 +226,46 @@
       "achievements": "성과"
     },
     "items": {
+      "loubid": {
+        "title": "LouBid: RFP 요구사항 분석 자동화",
+        "description": "수백 쪽 제안요청서를 올리면 요구사항을 세부 기능으로 쪼개 분류하고, 규모·비용·리스크·AI 적용 방안을 원문 근거와 함께 보여주는 서비스 (최종 프로젝트)",
+        "role": "AI·백엔드 파트 (분석 파이프라인·산정·명세), 11월 말부터 화면 개편 병행",
+        "period": "2026.10 – 2026.12",
+        "scope": "팀 · 6명",
+        "tech": [
+          "OpenAI API",
+          "FastAPI",
+          "Celery",
+          "PostgreSQL · pgvector",
+          "React 19",
+          "TanStack",
+          "Docker · EKS"
+        ],
+        "achievements": [
+          "RFP 38건 분석: 원 요구사항 5,283 → 세부 기능 35,118 · 근거 82,122건",
+          "재실행 일치율 99.0–99.6% (문서 5개 × 3회, 실패 0)"
+        ],
+        "detail": {
+          "overview": "SI 영업 PM이 입찰 참여 여부를 임원에게 보고하려고 수백 쪽 RFP를 며칠씩 읽던 일을 몇 분으로 줄이는 서비스입니다. SKALA 최종 프로젝트 주제 63개 중 팀 투표로 고른 IT11 과제이고, 심사위원 5명이 평가하는 최종 발표를 준비했습니다. 서비스는 \"참여할지 말지\"를 판정하지 않습니다. 대신 모든 줄에 원문 근거(파일·쪽·좌표)를 붙이고, 애매한 줄에는 검토 표시를 남겨 결정은 사람이 하게 했습니다.",
+          "tasks": [
+            "PDF 파서와 분해 파이프라인 v0.6 설계·구현: 원문 좌표 보존, 분해 규칙 R1–R5와 코드 검사 K1–K20, 테스트 88개",
+            "고정 목록 분류와 기능점수(FP) 기반 공수·비용 산정 (KOSA SW사업 대가산정 가이드 2025, SW기술자 평균임금 2026) — 시연 문서 기준 55.8 M/M, 16.5억 원",
+            "독소조항·모호 표현 규칙과 VRB 점수, 질의서 초안, AI 적용 3안 비교 (공수 −16% / −25% / −38%)",
+            "API·DB 명세 v0.4 → v0.7 작성, Excel 내보내기, 최종 데이터 38건 점검으로 누락·오분류 수정",
+            "비용 통제: LLM 답 캐시로 재분석 비용을 거의 없애고, 채점용 정답셋(S008)은 개발에서 분리해 평가 신뢰성 확보",
+            "교수님·심사위원 피드백을 받아 \"판정하지 않기\"를 원칙으로 세우고, 임원 보고용 화면(리스크 레이더, 원문 추적, 대시보드)으로 개편",
+            "DB 덤프·LLM 캐시·복원 스크립트를 묶은 데이터 꾸러미를 만들어 팀원 누구나 같은 결과를 재현하게 함"
+          ]
+        },
+        "images": [
+          "/images/loubid/dashboard_risk_radar_ai_summary.jpg",
+          "/images/loubid/requirements_map_source_tracing.jpg",
+          "/images/loubid/risk_radar_factor_weights.jpg",
+          "/images/loubid/ai_adoption_three_options.jpg",
+          "/images/loubid/function_point_cost_estimate.jpg",
+          "/images/loubid/review_needed_toxic_clauses.jpg"
+        ]
+      },
       "hosilnote": {
         "title": "호실노트: 임대 호실 수리 관리",
         "description": "요청 → 처리 → 수리 → 기록을 잇고, AI는 추천만 하는 서비스 설계",
@@ -614,6 +663,7 @@
           "서비스 기획",
           "사용자 흐름 설계",
           "Pain Point 분석",
+          "규모·비용 산정 (FP)",
           "API 명세 (OpenAPI)",
           "DB 모델링 (DBML)",
           "Agile · Scrum"
@@ -659,6 +709,8 @@
         "items": [
           "FastAPI",
           "Spring Boot",
+          "PostgreSQL · pgvector",
+          "Celery",
           "MLflow",
           "Docker",
           "pytest",

@@ -102,6 +102,15 @@
         "type": "AI practitioner training program · Pangyo Campus",
         "period": "2026.07 - 2026.12",
         "positions": {
+          "final": {
+            "team": "Final project · LouBid (IT11 RFP requirements analysis)",
+            "period": "2026.10 - 2026.12",
+            "teamSize": "6 people",
+            "projects": [
+              "AI & backend: PDF parsing → decomposition/classification → function-point sizing → risk pipeline",
+              "API/DB specs, 38-document final audit, executive-briefing UI redesign"
+            ]
+          },
           "curriculum": {
             "team": "AI service development track",
             "period": "2026.07 - 2026.12 (expected)",
@@ -226,6 +235,46 @@
       "achievements": "Results"
     },
     "items": {
+      "loubid": {
+        "title": "LouBid: RFP Requirements Analysis Automation",
+        "description": "Upload a public RFP of hundreds of pages and get requirements split into development-level features, classified, and sized with cost, risk and AI-adoption options, each tied to source evidence (final project)",
+        "role": "AI & backend (analysis pipeline, estimation, specs); front-end redesign from late November",
+        "period": "2026.10 – 2026.12",
+        "scope": "Team · 6",
+        "tech": [
+          "OpenAI API",
+          "FastAPI",
+          "Celery",
+          "PostgreSQL · pgvector",
+          "React 19",
+          "TanStack",
+          "Docker · EKS"
+        ],
+        "achievements": [
+          "38 RFPs analyzed: 5,283 original → 35,118 detailed requirements · 82,122 evidence links",
+          "Re-run consistency 99.0–99.6% (5 documents × 3 runs, 0 failures)"
+        ],
+        "detail": {
+          "overview": "Sales PMs at SI firms spend days reading RFPs of hundreds of pages to brief executives on whether to bid; this service cuts that to minutes. Our team chose topic IT11 from 63 SKALA final-project topics by vote and prepared a final presentation judged by five reviewers. The service never decides \"bid or not\": every line carries source evidence (file, page, coordinates) and ambiguous lines are flagged for review, leaving the decision to people.",
+          "tasks": [
+            "Designed and built the PDF parser and decomposition pipeline v0.6: source coordinates preserved, rules R1–R5 and code checks K1–K20, 88 tests",
+            "Fixed-list classification and function-point (FP) sizing with cost (KOSA 2025 pricing guide, 2026 engineer wage data) — 55.8 M/M and ₩1.65B on the demo document",
+            "Toxic-clause and ambiguity rules, VRB scoring, draft Q&A letters, and three AI-adoption options side by side (effort −16% / −25% / −38%)",
+            "Wrote API/DB specs v0.4 → v0.7, Excel export, and a 38-document final audit fixing omissions and misclassifications",
+            "Cost control: LLM answer cache makes re-analysis nearly free; scoring set (S008) kept out of development to keep evaluation honest",
+            "Turned professor and judge feedback into a \"no verdict\" principle and an executive-briefing UI (risk radar, source tracing, dashboard)",
+            "Packaged DB dump, LLM cache and restore script so any teammate could reproduce the same results"
+          ]
+        },
+        "images": [
+          "/images/loubid/dashboard_risk_radar_ai_summary.jpg",
+          "/images/loubid/requirements_map_source_tracing.jpg",
+          "/images/loubid/risk_radar_factor_weights.jpg",
+          "/images/loubid/ai_adoption_three_options.jpg",
+          "/images/loubid/function_point_cost_estimate.jpg",
+          "/images/loubid/review_needed_toxic_clauses.jpg"
+        ]
+      },
       "hosilnote": {
         "title": "Hosil Note: Rental Unit Repair Management",
         "description": "Connects request → handling → repair → record, with AI only recommending",
@@ -632,6 +681,7 @@
           "Service planning",
           "User flow design",
           "Pain point analysis",
+          "Sizing & cost estimation (FP)",
           "API specs (OpenAPI)",
           "DB modeling (DBML)",
           "Agile · Scrum"
@@ -677,6 +727,8 @@
         "items": [
           "FastAPI",
           "Spring Boot",
+          "PostgreSQL · pgvector",
+          "Celery",
           "MLflow",
           "Docker",
           "pytest",
